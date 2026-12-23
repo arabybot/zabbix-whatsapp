@@ -63,7 +63,7 @@ Your Zabbix server must be able to open `https://app.arabybot.com`.
 
 `webhook.js` is the script and `media.yaml` the rest of the media type; `python3 build.py` puts them together. `tests/e2e.py` raises and resolves a real problem in Zabbix and checks what is sent.
 
-Also from ArabyBot: [Prometheus Alertmanager and Grafana alerts on WhatsApp](https://github.com/arabybot/arabybot-go#alerts-on-whatsapp).
+Also from ArabyBot: [Prometheus Alertmanager and Grafana alerts on WhatsApp](https://github.com/arabybot/arabybot-go#alerts-on-whatsapp), and [Checkmk notifications on WhatsApp](https://github.com/arabybot/checkmk-whatsapp).
 
 <div dir="rtl">
 
