@@ -80,7 +80,10 @@ zabbix("user.update", {"userid": me, "medias": [{"mediatypeid": media["mediatype
 
 group = zabbix("hostgroup.create", {"name": "Shops"})["groupids"][0]
 host = zabbix("host.create", {"host": "web1", "name": "Web shop", "groups": [{"groupid": group}]})["hostids"][0]
-item = zabbix("item.create", {"hostid": host, "name": "Down", "key_": "down", "type": 2, "value_type": 3})["itemids"][0]
+item = zabbix("item.create", {
+    "hostid": host, "name": "Down", "key_": "down", "type": 2, "value_type": 3,
+    "trapper_hosts": "0.0.0.0/0,::/0",  # Zabbix 8.0 takes values from nobody unless they are named
+})["itemids"][0]
 zabbix("trigger.create", {"description": "The shop does not answer", "expression": "last(/web1/down)=1", "priority": 4})
 tell = [{"operationtype": 0, "opmessage": {"default_msg": 1, "mediatypeid": media["mediatypeid"]}, "opmessage_usr": [{"userid": me}]}]
 zabbix("action.create", {
