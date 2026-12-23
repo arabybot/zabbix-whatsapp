@@ -19,7 +19,7 @@ jobs:
     env:
       ZABBIX: ${{ matrix.zabbix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 build.py --check
       - run: docker compose -f tests/compose.yaml up -d --quiet-pull
       - run: python3 tests/e2e.py

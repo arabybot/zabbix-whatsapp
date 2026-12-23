@@ -92,7 +92,9 @@ time.sleep(25)  # the server reads new settings every ten seconds
 
 def push(value):
     answer = zabbix("history.push", [{"itemid": item, "value": value}])
-    return answer["response"] == "success" and not answer["data"][0].get("error")
+    if answer["response"] != "success" or answer["data"][0].get("error"):
+        raise RuntimeError(answer)
+    return True
 
 
 until("the item", lambda: push(1))
